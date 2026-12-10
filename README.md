@@ -1,6 +1,22 @@
+<div align="center">
+
 # mic-bridge
 
 Use o **microfone do celular (Android)** como **microfone do PC (Windows)**, pelo Wi-Fi ou pelo cabo USB.
+
+<a href="https://github.com/Anthonypc23/mic-bridge/releases/latest/download/mic-bridge-windows.zip"><img alt="Baixar para Windows" src="https://img.shields.io/badge/Baixar%20para-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" height="40"></a>
+&nbsp;
+<a href="https://github.com/Anthonypc23/mic-bridge/releases/latest/download/mic-bridge.apk"><img alt="Baixar para Android" src="https://img.shields.io/badge/Baixar%20para-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white" height="40"></a>
+
+<a href="https://github.com/Anthonypc23/mic-bridge/releases/latest"><img alt="Versão" src="https://img.shields.io/badge/vers%C3%A3o-0.1.0-2ECC71?style=flat-square"></a>
+<img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=flat-square&logo=windows&logoColor=white">
+<img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-3DDC84?style=flat-square&logo=android&logoColor=white">
+<img alt="Rust" src="https://img.shields.io/badge/PC-Rust-000000?style=flat-square&logo=rust&logoColor=white">
+<img alt="Kotlin" src="https://img.shields.io/badge/Android-Kotlin-7F52FF?style=flat-square&logo=kotlin&logoColor=white">
+
+</div>
+
+---
 
 Projeto pessoal, feito para substituir o AudioRelay com foco em **não cair a conexão**.
 
