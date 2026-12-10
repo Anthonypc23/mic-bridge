@@ -292,7 +292,7 @@ class MicService : Service() {
         Settings.Global.getString(contentResolver, Settings.Global.DEVICE_NAME)?.takeIf { it.isNotBlank() }
             ?: "${Build.MANUFACTURER} ${Build.MODEL}"
 
-    /** Endereços de broadcast das redes atuais (ex.: 192.168.15.255). */
+    /** Endereços de broadcast das redes atuais (ex.: 192.168.0.255). */
     private fun broadcastAddresses(): List<InetAddress> = runCatching {
         NetworkInterface.getNetworkInterfaces().toList()
             .filter { it.isUp && !it.isLoopback }

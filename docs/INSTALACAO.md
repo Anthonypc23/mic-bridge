@@ -22,7 +22,6 @@ Escolha **uma** das formas:
 
 **A) Pelo navegador do celular (mais simples)**
 1. No celular, abra [github.com/Anthonypc23/mic-bridge/releases/latest](https://github.com/Anthonypc23/mic-bridge/releases/latest) e baixe o `mic-bridge.apk`.
-   (O repositório é privado: faça login no GitHub no navegador do celular. Outra opção é mandar o `.apk` do PC para o celular, por exemplo pelo Google Drive ou WhatsApp.)
 2. Abra o arquivo baixado. Se o Android pedir, permita **"Instalar apps desconhecidos"** para o navegador.
 3. Toque em **Instalar**. (O Play Protect pode avisar que o app é desconhecido: toque em **Instalar mesmo assim**. É o seu próprio app.)
 
