@@ -1,0 +1,25 @@
+[package]
+name = "mic-bridge"
+version = "0.1.0"
+edition = "2024"
+description = "Recebe o microfone do celular e toca num microfone virtual do Windows"
+
+[dependencies]
+anyhow = "1.0.105"
+cpal = "0.18.2"
+dirs = "7.0.0"
+log = "0.4.35"
+notify-rust = "4.19.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+simplelog = "0.12.2"
+tray-icon = "0.28.0"
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_UI_WindowsAndMessaging", "Win32_System_Threading", "Win32_Security"] }
+winreg = "0.56.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
