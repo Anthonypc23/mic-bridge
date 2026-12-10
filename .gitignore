@@ -14,3 +14,7 @@
 # Sistema
 .DS_Store
 Thumbs.db
+
+# Pacotes gerados
+/release/
+

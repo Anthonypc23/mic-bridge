@@ -50,16 +50,22 @@ fn shape(x: f32, y: f32, muted: bool) -> (bool, bool, bool) {
 }
 
 pub fn make(status: Status, muted: bool) -> Icon {
+    Icon::from_rgba(rgba(status, muted, SIZE), SIZE, SIZE).expect("ícone válido")
+}
+
+/// Desenha o ícone em qualquer tamanho (a geometria é definida numa grade de 32×32).
+pub fn rgba(status: Status, muted: bool, size: u32) -> Vec<u8> {
     let [r, g, b] = if muted { [0x9E, 0x9E, 0x9E] } else { status.color() };
-    let mut rgba = Vec::with_capacity((SIZE * SIZE * 4) as usize);
+    let mut rgba = Vec::with_capacity((size * size * 4) as usize);
     let n = (SS * SS) as f32;
-    for py in 0..SIZE {
-        for px in 0..SIZE {
+    let scale = SIZE as f32 / size as f32;
+    for py in 0..size {
+        for px in 0..size {
             let (mut mic, mut slash, mut halo) = (0.0, 0.0, 0.0);
             for sy in 0..SS {
                 for sx in 0..SS {
-                    let x = px as f32 + (sx as f32 + 0.5) / SS as f32;
-                    let y = py as f32 + (sy as f32 + 0.5) / SS as f32;
+                    let x = (px as f32 + (sx as f32 + 0.5) / SS as f32) * scale;
+                    let y = (py as f32 + (sy as f32 + 0.5) / SS as f32) * scale;
                     let (m, s, h) = shape(x, y, muted);
                     mic += m as u8 as f32;
                     slash += s as u8 as f32;
@@ -84,7 +90,7 @@ pub fn make(status: Status, muted: bool) -> Icon {
             rgba.extend_from_slice(&[pr, pg, pb, (pa * 255.0).round() as u8]);
         }
     }
-    Icon::from_rgba(rgba, SIZE, SIZE).expect("ícone válido")
+    rgba
 }
 
 fn lerp(a: u8, b: u8, t: f32) -> u8 {

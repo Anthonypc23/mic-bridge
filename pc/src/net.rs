@@ -357,8 +357,16 @@ fn find_adb() -> Option<std::path::PathBuf> {
             return Some(p);
         }
     }
-    std::env::var_os("PATH").and_then(|paths| {
+    let in_path = std::env::var_os("PATH").and_then(|paths| {
         std::env::split_paths(&paths).map(|d| d.join("adb.exe")).find(|p| p.exists())
+    });
+    in_path.or_else(|| {
+        // Locais comuns: SDK do Android Studio e a pasta de ferramentas deste projeto.
+        [dirs::data_local_dir().map(|d| d.join(r"Android\Sdk\platform-tools\adb.exe")),
+         dirs::home_dir().map(|d| d.join(r"dev-tools\android-sdk\platform-tools\adb.exe"))]
+            .into_iter()
+            .flatten()
+            .find(|p| p.exists())
     })
 }
 
